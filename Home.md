@@ -178,9 +178,8 @@ Once that is done you can start a combo from your own system by calling GetStart
 
 For issues, feature requests, or feedback, contact **VAO Support**:
 
-- **Email**: support@vao.dev
-- **Forum**: [VAO Developer Forum](https://vao.dev/forum)
-- **Documentation**: Visit the official [AComboGraph Documentation](https://vao.dev/acombograph/docs)
+- **Discord**: [https://discord.gg/zvZDkAPu](DelyriumVAO)
 
-Thank you for using **AComboGraph Plugin**! We’re excited to see what you create!
+
+Thank you for using **AComboGraph Plugin**! !
 
