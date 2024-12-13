@@ -81,12 +81,12 @@ Define logic to determine if a transition is allowed. Examples include input mat
 ## Using the Plugin
 
 ### Creating a Combo Graph
-1. Right-click in the `Content Browser` and create a new `AComboGraph`.
+1. Right-click in the `Content Browser, select AComboGraph category and create a new `AComboGraph`.
 2. Double-click to open the graph editor.
 
 ### Adding Nodes and Transitions
-1. Drag and drop a `Start Node` to begin your combo.
-2. Add `Combo Nodes` to represent steps in the sequence.
+1. Drag and drop a `AComboStartNode` to begin your combo. Multiple start nodes can be added, on combo start the first one that pass the condition set in its settings will be selected. 
+2. Add `AcomboComboNodes` to represent steps in the sequence. Add montage to the node. 
 3. Connect nodes using edges by dragging from one node to another.
 
 ### Defining Transition Conditions
@@ -99,27 +99,42 @@ To integrate animations into your combo logic:
 1. Assign an **Anim Montage** to each `Combo Node` in the `Details` panel.
    - Ensure that the montage corresponds to the desired animation for the combo step.
 2. Add **Anim Notifies** within the montage timeline to trigger combo-related events.
-   - Example: Use `ComboWindowStart` and `ComboWindowEnd` notifies to mark when the next input can be accepted.
+   - Use `AComboInputWindow` AnimNotifyState to mark when the next input can be accepted. 
+   - Use AComboSequenceEnd to set when to check inputs, conditions and transition to next node. 
 3. Use the **AComboComponent** to manage montage playback and listen for animation-related events:
    - The `PlayMontage_Implementation` method ensures the assigned montage is played when a combo node becomes active.
-   - Implement event binding with `OnMontageEnded` and `OnMontageStarted` in your character's `AnimInstance` to handle combo state updates.
-4. Leverage `Anim Notifies` to trigger transitions dynamically by calling `StartTransitionFromNotify` from the `AComboComponent`.
+ 
+
 
 ### Configuring AComboComponent
+First **AComboComponent** must be added to a character actor and the project must use EnhancedInputSystem. 
 The **AComboComponent** is the core runtime system that manages combo execution. Key settings available in `AComboComponent` include:
 
-- **Combo Graph**:
-   - Assign the desired `AComboGraph` asset to this component to define the combo logic.
+- **OwnerIsNPC**: 
+    - This must be set to true if the component is on a NPC. If true system will only check start nodes conditions and transition conditions. Transitions can be triggered either by AnimNotify AComboSequenceEnd, by directly calling TriggerTransition from blueprints or is triggered automatically if AutoTransitionAfterClose is true. 
 
-- **Input Buffering**:
-   - Configure buffering behavior to handle input timing during gameplay.
-   - **`BufferTime`**: The duration (in seconds) that inputs can be buffered before execution.
+- **ComboInputs**: 
+    - An array containing the InputActions the component will listen to. 
+- **ComboGraphMap**: 
+    - A container to make management of combos easier. 
 
-- **Animation Events**:
-   - **`PlayMontage_Implementation`**: Automatically plays the assigned Anim Montage for the current node.
-   - **Montage-Driven Transitions**: Set up notifies to call `StartTransitionFromNotify` for seamless chaining.
+- **UseSingleInput**:
+   - If true system will only check for first InputAction set in the transition against the last input registered by the component
+   - If false will check all the InputActions set in the transition against last X number of inputs registered by the component (x=number of actions set in Transition 
+- **UseFirstMatchingSequence**: (does nothing if UseSingleInput=true)
+   - If true first transition that match the last registered inputs gets selected (obviously if conditions also pass)
+   - If false it will select the transition with the longest inputs that pass. (transition LR and transition LLR, user inputs LLLR, LLR transition will be selected. 
+
+- **TransitionOnComboMatch**:
+   - Will transition to the next node as soon as input received in the combo window matches a transition. can be single or multi-input. 
+
+- **UseGlobalTimingBuffer**:
+   -Instead of using AnimNotifyState AComboInputWindow to set the combo window uses the settings below. 
+   -IfAutoTransitionAfterClose is false montages need to have AComboSequenceEnd notify.
+
 
 - **Debug Options**:
+
    - **`bEnableDebug`**: Toggle this setting to enable detailed logs about combo states and transitions.
    - **`PrintDebugMessage`**: Outputs runtime messages to track the combo system's internal operations.
 
