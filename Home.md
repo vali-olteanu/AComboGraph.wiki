@@ -178,7 +178,7 @@ Once that is done you can start a combo from your own system by calling GetStart
 
 For issues, feature requests, or feedback, contact **VAO Support**:
 
-- **Discord**: [https://discord.gg/zvZDkAPu](DelyriumVAO)
+- **Discord**: [DelyriumVAO](https://discord.gg/Xhq6usSpZP)
 
 
 Thank you for using **AComboGraph Plugin**! !
