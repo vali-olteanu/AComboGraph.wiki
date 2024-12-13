@@ -1,4 +1,4 @@
-
+![](https://github.com/vali-olteanu/AComboGraph/blob/main/Icon128.png)
 # AComboGraph Plugin User Manual
 
 Welcome to the **AComboGraph Plugin**! This plugin allows developers to create and manage complex combo systems for their Unreal Engine projects, enabling fluid, branching animations and interactions based on player or AI inputs. This manual will guide you through the features, setup, and use of the plugin.
@@ -54,7 +54,7 @@ Welcome to the **AComboGraph Plugin**! This plugin allows developers to create a
 1. **Enable Plugin**: Ensure the plugin is active in the `Plugins` menu.
 2. **Setup Input Actions**: Define input actions using the Enhanced Input System. These will be used for combo transitions.
 3. **Create a Combo Graph**:
-   - Right-click in the `Content Browser` and select `AComboGraph` from the `Blueprint` or `Miscellaneous` categories.
+   - Right-click in the `Content Browser` and select `AComboGraph` from `AComboGraph` category.
    - Open the graph editor to start building your combo logic.
 
 ---
@@ -67,8 +67,8 @@ The central container for your combo logic. It contains nodes (states) and edges
 ### Combo Node
 A state in the combo graph, typically representing a specific animation or action.
 
-- **Start Node**: The entry point of the combo.
-- **Combo Node**: Represents a step in the combo sequence.
+- **AComboStartNode**: The entry point of the combo.
+- **AComboNode**: Represents a step in the combo sequence.
 
 ### Transitions
 Edges between nodes that define how and when a transition from one state to another occurs.
@@ -85,8 +85,8 @@ Define logic to determine if a transition is allowed. Examples include input mat
 2. Double-click to open the graph editor.
 
 ### Adding Nodes and Transitions
-1. Drag and drop a `AComboStartNode` to begin your combo. Multiple start nodes can be added, on combo start the first one that pass the condition set in its settings will be selected. 
-2. Add `AcomboComboNodes` to represent steps in the sequence. Add montage to the node. 
+1. Right click and add a `AComboStartNode` to begin your combo. Multiple start nodes can be added, on combo start the first one that pass the condition set in its settings will be selected. 
+2. Add `AComboNodes` to represent steps in the sequence. Add montage to the node. 
 3. Connect nodes using edges by dragging from one node to another.
 
 ### Defining Transition Conditions
@@ -141,7 +141,8 @@ The **AComboComponent** is the core runtime system that manages combo execution.
 - **Character Reference**:
    - Ensure the `CharacterOwner` property is correctly assigned to link the combo system to the player or NPC executing it.
 
-To customize behavior, you can extend `AComboComponent` in C++ or Blueprints.
+To customize behavior, you can extend `AComboComponent` in C++ or Blueprints. If you want to integrate the system with another one you'll have to create a child AComboComponent blueprint and overide the function PlayMontage. By doing so Montages wont play anymore unless you AddCallToParentFunction. 
+Once that is done you can start a combo from your own system by calling GetStartComboMontage or GetStartComboMontageByTag. If combo can start wil return true and the montage corresponding to start node selected. When transition is successful AComboComponent will fire Event OnComboUpdated which can be used to pass the next node montage to your system to be processed 
 
 ---
 
